@@ -30,11 +30,11 @@ while [ $count -lt $MAX_RETRIES ]; do
 import pymysql, os, sys
 try:
     conn = pymysql.connect(
-        host=os.getenv('MYSQL_HOST', 'mysql-production-49ca.up.railway.app'),
+        host=os.getenv('MYSQL_HOST', 'mysql.railway.internal'),
         port=int(os.getenv('MYSQL_PORT', 3306)),
         user=os.getenv('MYSQL_USER', 'root'),
         password=os.getenv('MYSQL_PASSWORD', 'chPSbnKcLGzmKRAgphJtIgNzViAmDqQr'),
-        database=os.getenv('MYSQL_DATABASE', 'hrms_lite'),
+        database=os.getenv('MYSQL_DATABASE', 'railway'),
         connect_timeout=5
     )
     conn.close()
